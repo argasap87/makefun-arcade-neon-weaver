@@ -1,3 +1,9 @@
+// NEON WEAVER — best-arcade-game-20261201-2000
+// A neon arcade game where the player weaves through glowing lanes,
+// threading gaps and collecting light orbs while the pace quickens.
+// This main.ts is the entry point for NEON WEAVER: it checks the game
+// is present, copies the game and its screenshots into the output
+// folder, and writes the dossier.json summary the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -23,6 +29,8 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+const neonWeaverEntry = join(here, 'game', 'index.html');
+if (!existsSync(neonWeaverEntry)) throw new Error(`NEON WEAVER cannot be handed in: game/index.html is missing (looked for ${neonWeaverEntry})`);
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
@@ -43,6 +51,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`NEON WEAVER dossier written to ${join(out, 'dossier.json')} — the entry is ready.`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
