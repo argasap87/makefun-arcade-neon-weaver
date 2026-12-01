@@ -1,9 +1,11 @@
 // NEON WEAVER — best-arcade-game-20261201-2000
-// A neon arcade game where the player weaves through glowing lanes,
-// threading gaps and collecting light orbs while the pace quickens.
-// This main.ts is the entry point for NEON WEAVER: it checks the game
-// is present, copies the game and its screenshots into the output
-// folder, and writes the dossier.json summary the judge reads.
+// Steer a light-core with WASD or arrows and hold mouse or Space to
+// pay out a laser string behind you. Close the string into a loop
+// around cosmic specters to burst them into a scoring nova — but a
+// longer live string drags your flight slower, so seal loops fast.
+// Later waves add string-chewing Thread-Seekers, Phase-Ghosts that
+// need wrapping twice, and gravity pockets. Three lives; score and
+// wave sit at the top, and the run ends with your final score.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
