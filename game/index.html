@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON WEAVER — weave laser webs, trap the specters</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #04050f; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); background: #04050f; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" role="img" aria-label="NEON WEAVER arcade game: weave laser loops around specters to detonate them"></canvas>
+<p id="status" class="sr-only" aria-live="polite">NEON WEAVER. Press Space to start.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
